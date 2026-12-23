@@ -1,0 +1,55 @@
+{
+    "version": 1,
+    "name": "TestInputAction",
+    "maps": [
+        {
+            "name": "Player",
+            "id": "753bb095-ef0b-4574-a59d-b41a03fb7781",
+            "actions": [
+                {
+                    "name": "Press1",
+                    "type": "Button",
+                    "id": "06d6d39c-4b4d-41c7-8a4c-0e5328274d5b",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Press2",
+                    "type": "Button",
+                    "id": "e8caa6d2-e85f-4f30-aabe-4f2948962330",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "a13d4ffe-b484-41ef-8933-ce2901f779bf",
+                    "path": "<Keyboard>/1",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Press1",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "e4372101-7720-452f-9d64-fb8077ae42ef",
+                    "path": "<Keyboard>/2",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Press2",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}
