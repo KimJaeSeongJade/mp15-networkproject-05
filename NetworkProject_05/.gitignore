@@ -33,13 +33,6 @@
 /[Aa]ssets/Plugins/Editor/JetBrains*
 # Jetbrains Rider personal-layer settings
 *.DotSettings.user
-# Rider / IntelliJ local IDE files
-.idea/
-**/.idea/
-*.idea/
-*.iml
-# Asset/Imports 제외
-/[Aa]ssets/Imports*
 
 # Visual Studio cache directory
 .vs/
@@ -111,3 +104,28 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Imported Assets
+/[Aa]ssets/[Ii]mports
+
+### VisualStudioCode ###
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/*.code-snippets
+
+# Local History for Visual Studio Code
+.history/
+
+# Built Visual Studio Code Extensions
+*.vsix
+
+### VisualStudioCode Patch ###
+# Ignore all local history of files
+.history
+.ionide
+
+# .idea
+.idea
