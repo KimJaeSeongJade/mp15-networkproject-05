@@ -335,6 +335,7 @@ GameObject:
   - component: {fileID: 4988474667673911304}
   - component: {fileID: 5398632052429151584}
   - component: {fileID: 8570056172849207160}
+  - component: {fileID: 7515201092150420168}
   m_Layer: 6
   m_Name: '[PFB] Player'
   m_TagString: Untagged
@@ -421,7 +422,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 1509830464
+  GlobalObjectIdHash: 2841534771
   InScenePlacedSourceGlobalObjectIdHash: 1509830464
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -513,6 +514,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   ShowTopMostFoldoutHeaderGroup: 1
   _visual: {fileID: 8570056172849207160}
+  _stats: {fileID: 7515201092150420168}
   _fieldOfView: {fileID: 1928876853803730788}
   _detection: {fileID: 7434374900070004222}
 --- !u!114 &4988474667673911304
@@ -563,6 +565,36 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerVisual
   _stencilObjectMeshRenderer: {fileID: 758301248887256247}
   _litMeshRenderer: {fileID: 1195890107214411341}
+--- !u!114 &7515201092150420168
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4587591357501086540}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79935552f1351974c96bf4ea7efc0501, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
+  _initialHealth: 100
+  _initialAttack: 10
+  _initialArmor: 10
+  _health:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 0
+  _attack:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 0
+  _armor:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 0
 --- !u!1 &5956766774370587714
 GameObject:
   m_ObjectHideFlags: 0
