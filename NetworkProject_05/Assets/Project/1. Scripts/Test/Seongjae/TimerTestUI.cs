@@ -15,7 +15,13 @@ public class TimerTestUI : MonoBehaviour
 
     private void RefreshTimerText(double remain)
     {
-        _timerText.text = $"{name} : {remain.ToString()}";
+        _timerText.text = $"{name} : {remain.ToString("F1")}";
+    }
+
+    private void FinishTimerText()
+    {
+        if (!NetworkManager.Singleton.IsServer) return;
+        _timerText.text = "Finished (Host)";
     }
 
     private void StartTimer()
@@ -37,11 +43,13 @@ public class TimerTestUI : MonoBehaviour
 
     private void BindTimerEvents()
     {
-        _timer.AddListener(RefreshTimerText);
+        _timer.OnTimerRefreshed += RefreshTimerText;
+        _timer.OnTimerFinished += FinishTimerText;
     }
 
     private void UnbindTimerEvents()
     {
-        _timer.RemoveListener(RefreshTimerText);
+        _timer.OnTimerRefreshed -= RefreshTimerText;
+        _timer.OnTimerFinished -= FinishTimerText;
     }
 }
