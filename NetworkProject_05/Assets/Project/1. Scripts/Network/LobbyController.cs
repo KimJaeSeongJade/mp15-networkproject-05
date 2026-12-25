@@ -150,6 +150,7 @@ public class LobbyController : MonoBehaviour
 
     private void RefreshRoom()
     {
+        if(_session == null) return;
         bool allReady = _session.Players.Count >= _minPlayers;
 
         for (int i = 0; i < _playerSlots.Length; i++)
