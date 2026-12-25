@@ -60,6 +60,7 @@ public class LobbyController : MonoBehaviour
         try
         {
             _isReady = !_isReady;
+            _leaveButton.interactable = !_isReady;
             string nextState = _isReady ? LobbyPlayerSlot.STATE_READY : LobbyPlayerSlot.STATE_WAIT;
 
             _session.CurrentPlayer.SetProperty(
@@ -73,6 +74,7 @@ public class LobbyController : MonoBehaviour
         catch(SessionException e)
         {
             _isReady = !_isReady;
+            _leaveButton.interactable = !_isReady;
             Debug.Log($"{name} : 준비 상태 변경 실패 - {e.Error} / {e.Message}");
         }
 
@@ -91,7 +93,6 @@ public class LobbyController : MonoBehaviour
         {
             Debug.Log($"{name} : 세션 퇴장 실패 - {e.Error} / {e.Message}");
         }
-        RefreshRoom();
     }
 
     private void BindSessionEvents()
