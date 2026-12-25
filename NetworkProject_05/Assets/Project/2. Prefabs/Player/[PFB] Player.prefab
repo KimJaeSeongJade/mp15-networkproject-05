@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 676345083746013994}
+  - component: {fileID: 8688957520780380673}
   m_Layer: 6
   m_Name: Visual
   m_TagString: Untagged
@@ -33,8 +34,55 @@ Transform:
   - {fileID: 5681099058260901615}
   - {fileID: 5332968503741422441}
   - {fileID: 1992407974456569231}
+  - {fileID: 9054957444999830747}
   m_Father: {fileID: 8155968010766040772}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8688957520780380673
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 742800660087497487}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e96cb6065543e43c4a752faaa1468eb1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.Components.NetworkTransform
+  ShowTopMostFoldoutHeaderGroup: 1
+  NetworkTransformExpanded: 0
+  AutoOwnerAuthorityTickOffset: 1
+  PositionInterpolationType: 0
+  RotationInterpolationType: 1
+  ScaleInterpolationType: 0
+  PositionLerpSmoothing: 1
+  PositionMaxInterpolationTime: 0.1
+  RotationLerpSmoothing: 1
+  RotationMaxInterpolationTime: 0.1
+  ScaleLerpSmoothing: 1
+  ScaleMaxInterpolationTime: 0.1
+  AuthorityMode: 1
+  TickSyncChildren: 0
+  UseUnreliableDeltas: 0
+  SyncPositionX: 0
+  SyncPositionY: 0
+  SyncPositionZ: 0
+  SyncRotAngleX: 0
+  SyncRotAngleY: 1
+  SyncRotAngleZ: 0
+  SyncScaleX: 0
+  SyncScaleY: 0
+  SyncScaleZ: 0
+  PositionThreshold: 0.001
+  RotAngleThreshold: 0.01
+  ScaleThreshold: 0.01
+  UseQuaternionSynchronization: 0
+  UseQuaternionCompression: 0
+  UseHalfFloatPrecision: 0
+  InLocalSpace: 0
+  SwitchTransformSpaceWhenParented: 0
+  Interpolate: 1
+  SlerpPosition: 0
 --- !u!1 &1084625803341697038
 GameObject:
   m_ObjectHideFlags: 0
@@ -198,6 +246,37 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDetection
   _fieldOfView: {fileID: 1928876853803730788}
   _collider: {fileID: 3885268346506842413}
+--- !u!1 &3597142386015631659
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 9054957444999830747}
+  m_Layer: 6
+  m_Name: MuzzlePoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &9054957444999830747
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3597142386015631659}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.2, z: 0.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 676345083746013994}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3910772697716590182
 GameObject:
   m_ObjectHideFlags: 0
@@ -336,6 +415,7 @@ GameObject:
   - component: {fileID: 5398632052429151584}
   - component: {fileID: 8570056172849207160}
   - component: {fileID: 7515201092150420168}
+  - component: {fileID: 8552694380875241960}
   m_Layer: 6
   m_Name: '[PFB] Player'
   m_TagString: Untagged
@@ -422,7 +502,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 2841534771
+  GlobalObjectIdHash: 1509830464
   InScenePlacedSourceGlobalObjectIdHash: 1509830464
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -468,7 +548,7 @@ MonoBehaviour:
   SyncPositionY: 0
   SyncPositionZ: 1
   SyncRotAngleX: 0
-  SyncRotAngleY: 1
+  SyncRotAngleY: 0
   SyncRotAngleZ: 0
   SyncScaleX: 0
   SyncScaleY: 0
@@ -514,7 +594,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   ShowTopMostFoldoutHeaderGroup: 1
   _visual: {fileID: 8570056172849207160}
-  _stats: {fileID: 7515201092150420168}
   _fieldOfView: {fileID: 1928876853803730788}
   _detection: {fileID: 7434374900070004222}
 --- !u!114 &4988474667673911304
@@ -577,6 +656,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 79935552f1351974c96bf4ea7efc0501, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
+  ShowTopMostFoldoutHeaderGroup: 1
   _initialHealth: 100
   _initialAttack: 10
   _initialArmor: 10
@@ -595,6 +675,28 @@ MonoBehaviour:
       MinSecondsBetweenUpdates: 0
       MaxSecondsBetweenUpdates: 0
     m_InternalValue: 0
+--- !u!114 &8552694380875241960
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4587591357501086540}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8b5f6e3ab7c9e34794dd2beaf9fd5d0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAttack
+  ShowTopMostFoldoutHeaderGroup: 1
+  _attackAction: {fileID: -6668325324718448851, guid: a0c6aa5ad2ed56e43ae1aeef05f7d2eb, type: 3}
+  _playerStats: {fileID: 7515201092150420168}
+  _fieldOfView: {fileID: 1928876853803730788}
+  _muzzlePoint: {fileID: 9054957444999830747}
+  _playerLayerMask:
+    serializedVersion: 2
+    m_Bits: 64
+  _errorThreshold: 0.5
+  _attackCooldown: 0.2
 --- !u!1 &5956766774370587714
 GameObject:
   m_ObjectHideFlags: 0

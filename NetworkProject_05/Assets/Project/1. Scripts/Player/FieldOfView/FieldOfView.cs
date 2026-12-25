@@ -29,6 +29,7 @@ public class FieldOfView : MonoBehaviour
     private Mesh _viewMesh;
 
     public LayerMask PlayerLayerMask => _playerLayerMask;
+    public LayerMask ObstacleLayerMask => _obstacleLayerMask;
     public float ViewOuterRadius => _viewOuterRadius;
     public float ViewInnerRadius => _viewInnerRadius;
     public float ViewAngle => _viewAngle;

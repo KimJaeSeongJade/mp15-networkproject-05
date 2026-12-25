@@ -15,6 +15,8 @@ public class PlayerStats : NetworkBehaviour
     public NetworkVariable<int> Attack => _attack;
     public NetworkVariable<int> Armor => _armor;
 
+    public event Action OnDead;
+
     public override void OnNetworkSpawn()
     {
         if (!IsServer) return;
@@ -26,5 +28,17 @@ public class PlayerStats : NetworkBehaviour
         _health.Value = _initialHealth;
         _attack.Value = _initialAttack;
         _armor.Value = _initialArmor;
+    }
+
+    public void AddHealth(int amount)
+    {
+        _health.Value = Mathf.Clamp(_health.Value + amount, 0, _initialHealth);
+    }
+
+    public void TakeDamage(int damage)
+    {
+        _health.Value = Mathf.Clamp(_health.Value - damage, 0, _initialHealth);
+        // Debug.Log($"플레이어 데미지 입음, 체력 : {_health.Value}");
+        if (_health.Value <= 0) OnDead?.Invoke();
     }
 }
