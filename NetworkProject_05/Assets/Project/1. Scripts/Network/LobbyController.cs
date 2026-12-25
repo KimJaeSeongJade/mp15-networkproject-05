@@ -54,18 +54,21 @@ public class LobbyController : MonoBehaviour
 
     private void BindSessionEvents()
     {
-        _session.Deleted += OnSessionStateChanged;
+        _session.Changed += OnSessionStateChanged;
     }
 
     private void UnbindSessionEvents()
     {
         if (_session == null) return;
-        _session.Deleted -= OnSessionStateChanged;
+        _session.Changed -= OnSessionStateChanged;
     }
 
     private void OnSessionStateChanged()
     {
-        LeaveLobby();
+        if(_session.State != SessionState.Connected)
+        {
+            LeaveLobby();
+        }
     }
 
     private void LeaveLobby()
