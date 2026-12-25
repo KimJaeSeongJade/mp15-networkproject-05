@@ -6,6 +6,7 @@ public class PlayerMovement : NetworkBehaviour
 {
     [SerializeField] private InputActionReference _moveAction;
     [SerializeField] private InputActionReference _mousePositionAction;
+    [SerializeField] private GameObject _visual;
     [SerializeField] private float _moveSpeed;
     [SerializeField] private LayerMask _groundLayer;
     private Rigidbody _rigidbody;
@@ -41,7 +42,7 @@ public class PlayerMovement : NetworkBehaviour
             _camera.transform.position.y / Vector3.Dot(mouseForward, Vector3.down)
             ));
 
-        transform.LookAt(new Vector3(
+        _visual.transform.LookAt(new Vector3(
             mouseWorldPosition.x,
             transform.position.y,
             mouseWorldPosition.z
