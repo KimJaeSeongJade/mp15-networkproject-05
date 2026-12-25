@@ -32,6 +32,7 @@ public class SessionGenerator : MonoBehaviour
             _session = await CreateSessionAsync(sessionName);
             HideSessionPanel();
             SetInteractable(true);
+            InitDisplay();
             OnSessionCreated?.Invoke(_session);
         }
         catch (ServicesInitializationException e)
@@ -94,6 +95,12 @@ public class SessionGenerator : MonoBehaviour
         _nameInputField.interactable = canInteractable;
         _maxCountSlider.interactable = canInteractable;
         _createButton.interactable = canInteractable;
+    }
+
+    private void InitDisplay()
+    {
+        _nameInputField.text = String.Empty;
+        _maxCountSlider.value = _maxCountSlider.minValue;
     }
 
     private void BindButtonEvents()

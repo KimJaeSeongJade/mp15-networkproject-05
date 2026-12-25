@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class SessionLobbyBinder : MonoBehaviour
@@ -5,6 +6,7 @@ public class SessionLobbyBinder : MonoBehaviour
     [SerializeField] private SessionListController _sessionListController; 
     [SerializeField] private SessionGenerator _sessionGenerator;
     [SerializeField] private LobbyController _lobbyController;
+    [SerializeField] private SessionUISwitch _sessionUISwitch;
 
     private void OnEnable() => BindGenerationEvents();
     private void OnDisable() => UnbindGenerationEvents();
@@ -13,11 +15,13 @@ public class SessionLobbyBinder : MonoBehaviour
     {
         _sessionGenerator.OnSessionCreated += _lobbyController.InitLobby;
         _sessionListController.OnEnterSession += _lobbyController.InitLobby;
+        _lobbyController.OnLeaveSession += _sessionUISwitch.SwitchToSessionListPanel;
     }
 
     private void UnbindGenerationEvents()
     {
         _sessionGenerator.OnSessionCreated -= _lobbyController.InitLobby;
-        _sessionListController.OnEnterSession += _lobbyController.InitLobby;
+        _sessionListController.OnEnterSession -= _lobbyController.InitLobby;
+        _lobbyController.OnLeaveSession -= _sessionUISwitch.SwitchToSessionListPanel;
     }
 }

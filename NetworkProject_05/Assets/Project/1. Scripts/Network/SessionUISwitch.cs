@@ -3,6 +3,8 @@ using UnityEngine.UI;
 
 public class SessionUISwitch : MonoBehaviour
 {
+    [SerializeField] private GameObject _sessionPanel;
+
     [SerializeField] private GameObject _sessionListPanel;
     [SerializeField] private GameObject _sessionCreatePanel;
 
@@ -15,6 +17,12 @@ public class SessionUISwitch : MonoBehaviour
 
     private void OnSessionListPanelButtonClicked() => SwitchSessionPanel(true);
     private void OnSessionCreatePanelButtonClicked() => SwitchSessionPanel(false);
+
+    public void SwitchToSessionListPanel()
+    {
+        _sessionPanel.SetActive(true);
+        SwitchSessionPanel(true);
+    }
 
     private void SwitchSessionPanel(bool isList)
     {
