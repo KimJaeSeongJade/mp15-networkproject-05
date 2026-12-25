@@ -13,19 +13,41 @@ public class PlayerAttack : NetworkBehaviour
     [SerializeField] private LayerMask _playerLayerMask;
     [SerializeField] private float _errorThreshold;
     [SerializeField] private float _attackCooldown;
+    [SerializeField] private float _attackCooldownThreshold;
     private GameObject _targetPlayer;
     private float _lastAttackTime;
+    private bool _isAttacking;
     private bool _canAttack => Time.time - _lastAttackTime >= _attackCooldown;
+    private bool _canAttackInServer => Time.time - _lastAttackTime >= _attackCooldown - _attackCooldownThreshold;
 
     public override void OnNetworkSpawn() => BindInputActions();
     public override void OnNetworkDespawn() => UnbindInputActions();
 
-    private void Update() => Debug.DrawRay(_muzzlePoint.position, _fieldOfView.transform.forward * _fieldOfView.ViewOuterRadius, Color.red);
+    private void Update()
+    {
+        DrawRay();
+        TryAttack();
+    }
+
+    private void DrawRay()
+    {
+        Debug.DrawRay(_muzzlePoint.position, _fieldOfView.transform.forward * _fieldOfView.ViewOuterRadius, Color.red);
+    }
+
+    private void TryAttack()
+    {
+        if (!IsOwner || !_isAttacking || !_canAttack) return;
+        Vector3 position = transform.position + new Vector3(0f, _muzzlePoint.transform.position.y, 0f);
+        _lastAttackTime = Time.time;
+        AttackRpc(position, _fieldOfView.transform.forward);
+    }
 
     [Rpc(SendTo.Server)]
     private void AttackRpc(Vector3 attackPosition, Vector3 attackDirection)
     {
-        if (!_canAttack) return;
+        if (!_canAttackInServer) return;
+
+        _lastAttackTime = Time.time;
         Vector3 serverPosition = transform.position + new Vector3(0f, _muzzlePoint.transform.position.y, 0f);
 
         Ray ray;
@@ -39,7 +61,6 @@ public class PlayerAttack : NetworkBehaviour
             ray = new Ray(attackPosition, attackDirection);
         }
 
-        _lastAttackTime = Time.time;
         RaycastHit hit;
 
         if (!Physics.Raycast(ray, out hit, _fieldOfView.ViewOuterRadius, _playerLayerMask)) return;
@@ -58,25 +79,27 @@ public class PlayerAttack : NetworkBehaviour
         _targetPlayer.GetComponent<PlayerStats>().TakeDamage(_playerStats.Attack.Value);
     }
 
-    private void HandleAttackAction(InputAction.CallbackContext context)
+    private void HandleAttackActionPerformed(InputAction.CallbackContext context)
     {
-        if (_canAttack)
-        {
-            Vector3 position = transform.position + new Vector3(0f, _muzzlePoint.transform.position.y, 0f);
-            AttackRpc(position, _fieldOfView.transform.forward);
-            _lastAttackTime = Time.time;
-        }
+        _isAttacking = true;
+    }
+
+    private void HandleAttackActionCanceled(InputAction.CallbackContext context)
+    {
+        _isAttacking = false;
     }
 
     private void BindInputActions()
     {
         if (!IsOwner) return;
-        _attackAction.action.performed += HandleAttackAction;
+        _attackAction.action.performed += HandleAttackActionPerformed;
+        _attackAction.action.canceled += HandleAttackActionCanceled;
     }
 
     private void UnbindInputActions()
     {
         if (!IsOwner) return;
-        _attackAction.action.performed -= HandleAttackAction;
+        _attackAction.action.performed -= HandleAttackActionPerformed;
+        _attackAction.action.canceled -= HandleAttackActionCanceled;
     }
 }

@@ -509,7 +509,7 @@ MonoBehaviour:
   Ownership: 1
   AlwaysReplicateAsRoot: 0
   SynchronizeTransform: 1
-  m_InScenePlaced: 1
+  m_InScenePlaced: 0
   ActiveSceneSynchronization: 0
   SceneMigrationSynchronization: 0
   SpawnWithObservers: 1
@@ -697,6 +697,7 @@ MonoBehaviour:
     m_Bits: 64
   _errorThreshold: 0.5
   _attackCooldown: 0.2
+  _attackCooldownThreshold: 0.01
 --- !u!1 &5956766774370587714
 GameObject:
   m_ObjectHideFlags: 0
