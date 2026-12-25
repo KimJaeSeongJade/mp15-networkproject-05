@@ -363,7 +363,7 @@ GameObject:
   - component: {fileID: 634711236}
   - component: {fileID: 634711235}
   - component: {fileID: 634711234}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -757,7 +757,7 @@ GameObject:
   - component: {fileID: 1156603345}
   - component: {fileID: 1156603344}
   - component: {fileID: 1156603343}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: Plane
   m_TagString: Untagged
   m_Icon: {fileID: 0}

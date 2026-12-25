@@ -8,7 +8,6 @@ public class PlayerMovement : NetworkBehaviour
     [SerializeField] private InputActionReference _mousePositionAction;
     [SerializeField] private GameObject _visual;
     [SerializeField] private float _moveSpeed;
-    [SerializeField] private LayerMask _groundLayer;
     private Rigidbody _rigidbody;
     private Camera _camera;
     private Vector2 _moveDirection;
