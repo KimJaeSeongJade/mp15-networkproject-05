@@ -87,6 +87,7 @@ public class LobbyController : MonoBehaviour
         try
         {
             await LeaveSessionAsync();
+            RefreshRoom();
             LeaveLobby();
         }
         catch (SessionException e)
