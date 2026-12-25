@@ -30,7 +30,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8952719198499685259}
-  - {fileID: 5168739458389666808}
+  - {fileID: 5681099058260901615}
   m_Father: {fileID: 8155968010766040772}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1084625803341697038
@@ -345,7 +345,7 @@ MonoBehaviour:
   _cinemachineCamera: {fileID: 7062280376411179323}
   _cameraOffset: {x: 14.05, y: 56.1, z: -26}
   _cameraMoveScale: 5
---- !u!1 &6259748519248005355
+--- !u!1 &5956766774370587714
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -353,46 +353,46 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 5168739458389666808}
-  - component: {fileID: 6335882048607981665}
-  - component: {fileID: 7007724972875007168}
+  - component: {fileID: 5681099058260901615}
+  - component: {fileID: 7071101855642703598}
+  - component: {fileID: 1195890107214411341}
   m_Layer: 0
-  m_Name: Cube
+  m_Name: Lit
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &5168739458389666808
+  m_IsActive: 0
+--- !u!4 &5681099058260901615
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6259748519248005355}
+  m_GameObject: {fileID: 5956766774370587714}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.2995, z: 0.444}
-  m_LocalScale: {x: 1, y: 0.30534768, z: 0.3413}
+  m_LocalPosition: {x: 0, y: 1, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 676345083746013994}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &6335882048607981665
+--- !u!33 &7071101855642703598
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6259748519248005355}
-  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!23 &7007724972875007168
+  m_GameObject: {fileID: 5956766774370587714}
+  m_Mesh: {fileID: 10208, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!23 &1195890107214411341
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6259748519248005355}
+  m_GameObject: {fileID: 5956766774370587714}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
@@ -411,7 +411,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: 73a2372ef849e274db66382182d883dd, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -447,7 +447,7 @@ GameObject:
   - component: {fileID: 268267804185241572}
   - component: {fileID: 758301248887256247}
   m_Layer: 0
-  m_Name: Capsule
+  m_Name: StencilObject
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
