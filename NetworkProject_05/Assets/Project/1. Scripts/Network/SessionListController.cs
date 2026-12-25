@@ -56,6 +56,7 @@ public class SessionListController : MonoBehaviour
         {
             ISession session = await MultiplayerService.Instance.JoinSessionByIdAsync(sessionId);
             HideSessionListPanel();
+            DestorySlots();
             OnEnterSession?.Invoke(session);
         } 
         catch(SessionException e)
@@ -91,7 +92,7 @@ public class SessionListController : MonoBehaviour
     {
         foreach(SessionSlotController slot in _sessionSlots)
         {
-            Destroy(slot);
+            Destroy(slot.gameObject);
         }
 
         _sessionSlots.Clear();

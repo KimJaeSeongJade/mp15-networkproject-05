@@ -18,12 +18,14 @@ public class LobbyController : MonoBehaviour
 
     private void OnEnable() => BindButtonEvents();
     private void OnDisable() => UnbindButtonEvents();
+    private void OnDestroy() => UnbindSessionEvents();
 
     public void InitLobby(ISession session)
     {
         _session = session;
         _sessionNameText.text = _session.Name;
         _sessionCodeText.text = _session.Code;
+        BindSessionEvents();
         ShowLobbyPanel();
     }
 
@@ -42,13 +44,39 @@ public class LobbyController : MonoBehaviour
         try
         {
             await LeaveSessionAsync();
-            HideLobbyPanel();
-            OnLeaveSession?.Invoke();
+            LeaveLobby();
         }
         catch(SessionException e)
         {
             Debug.Log($"{name} : 세션 퇴장 실패 - {e.Error} / {e.Message}");
         }
+    }
+
+    private void BindSessionEvents()
+    {
+        _session.Deleted += OnSessionStateChanged;
+    }
+
+    private void UnbindSessionEvents()
+    {
+        if (_session == null) return;
+        _session.Deleted -= OnSessionStateChanged;
+    }
+
+    private void OnSessionStateChanged()
+    {
+        LeaveLobby();
+    }
+
+    private void LeaveLobby()
+    {
+        if(_session == null) return;
+
+        UnbindSessionEvents();
+        _session = null;
+
+        HideLobbyPanel();
+        OnLeaveSession?.Invoke();
     }
 
     private async Task LeaveSessionAsync()
