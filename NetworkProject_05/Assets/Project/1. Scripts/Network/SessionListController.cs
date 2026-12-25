@@ -90,6 +90,8 @@ public class SessionListController : MonoBehaviour
 
     private void DestorySlots()
     {
+        if (_sessionSlots.Count == 0) return;
+
         foreach(SessionSlotController slot in _sessionSlots)
         {
             Destroy(slot.gameObject);
