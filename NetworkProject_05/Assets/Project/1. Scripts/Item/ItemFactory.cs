@@ -1,8 +1,7 @@
-using UnityEngine;
 
-public class ItemFactory : MonoBehaviour
+public class ItemFactory
 {
-    public ICollectable Create(ItemType type, ItemGrade grade)
+    public static ICollectable Create(ItemType type, ItemGrade grade)
     {
         switch (type)
         {
@@ -19,5 +18,11 @@ public class ItemFactory : MonoBehaviour
             default:
                 return null;
         }
+    }
+
+    public static ICollectable Create(ItemStack itemStack)
+    {
+        if (itemStack.IsEmpty()) return null;
+        return Create(itemStack.ItemType, itemStack.ItemGrade);
     }
 }
