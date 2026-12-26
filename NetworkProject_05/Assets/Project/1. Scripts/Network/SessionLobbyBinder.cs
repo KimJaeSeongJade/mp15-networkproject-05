@@ -1,4 +1,6 @@
 using System;
+using System.Threading.Tasks;
+using Unity.Services.Core;
 using Unity.Services.Multiplayer;
 using UnityEngine;
 
@@ -10,11 +12,16 @@ public class SessionLobbyBinder : MonoBehaviour
     [SerializeField] private SessionUISwitch _sessionUISwitch;
 
     private void OnEnable() => BindGenerationEvents();
-    private void Start() => LinkToLobby();
+    private async void Start() => await LinkToLobby();
     private void OnDisable() => UnbindGenerationEvents();
 
-    private void LinkToLobby()
+    private async Task LinkToLobby()
     {
+        if(UnityServices.State != ServicesInitializationState.Initialized)
+        {
+            await UnityServices.InitializeAsync();
+        }
+
         if(MultiplayerService.Instance.Sessions.TryGetValue("Lobby", out ISession session))
         {
             _lobbyController.InitLobby(session);
