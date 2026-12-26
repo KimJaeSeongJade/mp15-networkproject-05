@@ -12,10 +12,10 @@ public class SessionLobbyBinder : MonoBehaviour
     [SerializeField] private SessionUISwitch _sessionUISwitch;
 
     private void OnEnable() => BindGenerationEvents();
-    private async void Start() => await LinkToLobby();
+    private void Start() => LinkToLobby();
     private void OnDisable() => UnbindGenerationEvents();
 
-    private async Task LinkToLobby()
+    private async void LinkToLobby()
     {
         if(UnityServices.State != ServicesInitializationState.Initialized)
         {
@@ -24,7 +24,12 @@ public class SessionLobbyBinder : MonoBehaviour
 
         if(MultiplayerService.Instance.Sessions.TryGetValue("Lobby", out ISession session))
         {
-            _lobbyController.InitLobby(session);
+            if (session.IsHost)
+            {
+                session.AsHost().IsLocked = false;
+                await session.AsHost().SavePropertiesAsync();
+            }
+            _lobbyController.ReturnToLobby(session);
         }
     }
 

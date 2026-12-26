@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using TMPro;
 using Unity.Netcode;
@@ -29,7 +31,11 @@ public class LobbyController : MonoBehaviour
 
     private void OnEnable() => BindButtonEvents();
     private void OnDisable() => UnbindButtonEvents();
-    private void OnDestroy() => UnbindSessionEvents();
+    private void OnDestroy()
+    {
+        UnbindSessionEvents();
+        ResetOnExit();
+    }
 
     public void InitLobby(ISession session)
     {
@@ -38,8 +44,15 @@ public class LobbyController : MonoBehaviour
         _sessionCodeText.text = _session.Code;
         BindSessionEvents();
         FlagStartReadyButton(_session.IsHost);
+        _startButton.interactable = false;
         RefreshRoom();
         ShowLobbyPanel();
+    }
+
+    public void ReturnToLobby(ISession session)
+    {
+        _isReady = false;
+        InitLobby(session);
     }
 
     private void ShowLobbyPanel()
@@ -81,9 +94,9 @@ public class LobbyController : MonoBehaviour
         catch (SessionException e)
         {
             Debug.Log($"{name} : 방 잠금 실패 - {e.Error} / {e.Message}");
+            _leaveButton.interactable = true;
+            RefreshRoom();
         }
-
-        SetInteractable(true);
     }
 
     private async void OnReadyButtonClicked()
@@ -103,7 +116,7 @@ public class LobbyController : MonoBehaviour
             await _session.SaveCurrentPlayerDataAsync();
             RefreshRoom();
         }
-        catch(SessionException e)
+        catch (SessionException e)
         {
             _isReady = !_isReady;
             _leaveButton.interactable = !_isReady;
@@ -150,6 +163,24 @@ public class LobbyController : MonoBehaviour
         if (_session.State != SessionState.Connected)
         {
             LeaveLobby();
+            return;
+        }
+    }
+
+    private async void ResetOnExit()
+    {
+        if(_session == null) return;
+
+        try
+        {
+            _session.CurrentPlayer.SetProperty(
+            LobbyPlayerSlot.STATE_KEY,
+            new PlayerProperty(LobbyPlayerSlot.STATE_WAIT, VisibilityPropertyOptions.Member));
+            await _session.SaveCurrentPlayerDataAsync();
+        }
+        catch (SessionException e)
+        {
+            Debug.Log($"{name} : 준비 상태 초기화 실패 - {e.Error} / {e.Message}");
         }
     }
 
@@ -182,7 +213,7 @@ public class LobbyController : MonoBehaviour
 
     private void RefreshRoom()
     {
-        if(_session == null) return;
+        if (_session == null) return;
         bool allReady = _session.Players.Count >= _minPlayers;
 
         for (int i = 0; i < _playerSlots.Length; i++)
@@ -199,7 +230,13 @@ public class LobbyController : MonoBehaviour
             if (!_playerSlots[i].IsReady) allReady = false;
         }
 
-        if (_session.IsHost) _startButton.interactable = allReady;
+        RefreshStartButton(allReady);
+    }
+
+    private void RefreshStartButton(bool allReady)
+    {
+        if (!_session.IsHost) return;
+        _startButton.interactable = allReady;
     }
 
     private void BindButtonEvents()
