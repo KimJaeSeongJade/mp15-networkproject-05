@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using TMPro;
 using Unity.Services.Authentication;
 using Unity.Services.Core;
 using Unity.Services.Multiplayer;
@@ -10,6 +11,10 @@ using UnityEngine.UI;
 public class SessionListController : MonoBehaviour
 {
     [SerializeField] private GameObject _sessionPanel;
+
+    [SerializeField] private TMP_InputField _sessionCodeInputField;
+    [SerializeField] private Button _sessionCodeEnterButton;
+
     [SerializeField] private GameObject _sessionSlotPrefab;
     [SerializeField] private Transform _content;
     [SerializeField] private Button _refreshButton;
@@ -28,7 +33,7 @@ public class SessionListController : MonoBehaviour
         {
             await SignInAsync();
             IList<ISessionInfo> sessions = await QuerySessionAsync();
-            DestorySlots();
+            DestroySlots();
             SpawnSlots(sessions);
         }
         catch (ServicesInitializationException e)
@@ -56,13 +61,40 @@ public class SessionListController : MonoBehaviour
         {
             ISession session = await MultiplayerService.Instance.JoinSessionByIdAsync(sessionId);
             HideSessionListPanel();
-            DestorySlots();
+            DestroySlots();
+            ClearTexts();
             OnEnterSession?.Invoke(session);
         } 
         catch(SessionException e)
         {
             Debug.Log($"{name} : 세션 참가 실패 - {e.Error} / {e.Message}");
+            SetInteractable(true);
         }
+
+        SetInteractable(true);
+    }
+
+    private async void OnSessionCodeEnterButtonClicked()
+    {
+        if (!TryGetSessionCode(out string sessionCode)) return;
+
+        SetInteractable(false);
+
+        try
+        {
+            await SignInAsync();
+            ISession session = await MultiplayerService.Instance.JoinSessionByCodeAsync(sessionCode);
+            HideSessionListPanel();
+            DestroySlots();
+            ClearTexts();
+            OnEnterSession?.Invoke(session);
+        }
+        catch (SessionException e)
+        {
+            Debug.Log($"{name} : 세션 참가 실패 - {e.Error} / {e.Message}");
+            SetInteractable(true);
+        }
+
         SetInteractable(true);
     }
 
@@ -88,7 +120,7 @@ public class SessionListController : MonoBehaviour
         return results.Sessions;
     }
 
-    private void DestorySlots()
+    private void DestroySlots()
     {
         if (_sessionSlots.Count == 0) return;
 
@@ -112,14 +144,30 @@ public class SessionListController : MonoBehaviour
         }
     }
 
+    private bool TryGetSessionCode(out string sessionCode)
+    {
+        sessionCode = _sessionCodeInputField.text.Trim();
+
+        if (String.IsNullOrEmpty(sessionCode)) return false;
+
+        return true;
+    }
+
     private void SetInteractable(bool canInteract)
     {
         _refreshButton.interactable = canInteract;
+        _sessionCodeEnterButton.interactable = canInteract;
+        _sessionCodeInputField.interactable = canInteract;
 
         foreach(SessionSlotController slot in _sessionSlots)
         {
             slot.SetInteractable(canInteract);
         }
+    }
+
+    private void ClearTexts()
+    {
+        _sessionCodeInputField.text = string.Empty;
     }
 
     private void ShowSessionListPanel()
@@ -135,10 +183,12 @@ public class SessionListController : MonoBehaviour
     private void BindButtonEvents()
     {
         _refreshButton.onClick.AddListener(OnRefreshButtonClicked);
+        _sessionCodeEnterButton.onClick.AddListener(OnSessionCodeEnterButtonClicked);
     }
 
     private void UnbindButtonEvents()
     {
         _refreshButton.onClick.RemoveListener(OnRefreshButtonClicked);
+        _sessionCodeEnterButton.onClick.RemoveListener(OnSessionCodeEnterButtonClicked);
     }
 }
