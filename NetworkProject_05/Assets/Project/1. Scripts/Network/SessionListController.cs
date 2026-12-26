@@ -68,7 +68,9 @@ public class SessionListController : MonoBehaviour
         catch(SessionException e)
         {
             Debug.Log($"{name} : 세션 참가 실패 - {e.Error} / {e.Message}");
+            SetInteractable(true);
         }
+
         SetInteractable(true);
     }
 
@@ -80,6 +82,7 @@ public class SessionListController : MonoBehaviour
 
         try
         {
+            await SignInAsync();
             ISession session = await MultiplayerService.Instance.JoinSessionByCodeAsync(sessionCode);
             HideSessionListPanel();
             DestroySlots();
@@ -89,6 +92,7 @@ public class SessionListController : MonoBehaviour
         catch (SessionException e)
         {
             Debug.Log($"{name} : 세션 참가 실패 - {e.Error} / {e.Message}");
+            SetInteractable(true);
         }
 
         SetInteractable(true);
@@ -142,7 +146,7 @@ public class SessionListController : MonoBehaviour
 
     private bool TryGetSessionCode(out string sessionCode)
     {
-        sessionCode = _sessionCodeInputField.text;
+        sessionCode = _sessionCodeInputField.text.Trim();
 
         if (String.IsNullOrEmpty(sessionCode)) return false;
 
