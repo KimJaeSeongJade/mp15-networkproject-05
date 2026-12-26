@@ -9,55 +9,63 @@ public class PlayerAttack : NetworkBehaviour
     [SerializeField] private FieldOfView _fieldOfView;
     [SerializeField] private Transform _muzzlePoint;
     [SerializeField] private LayerMask _playerLayerMask;
-    [SerializeField] private float _errorThreshold;
     [SerializeField] private float _attackCooldown;
-    [SerializeField] private float _attackCooldownThreshold;
     private GameObject _targetPlayer;
     private float _lastAttackTime;
     private bool _isAttacking;
     private bool _canAttack => Time.time - _lastAttackTime >= _attackCooldown;
-    private bool _canAttackInServer => Time.time - _lastAttackTime >= _attackCooldown - _attackCooldownThreshold;
 
-    public override void OnNetworkSpawn() => BindInputActions();
-    public override void OnNetworkDespawn() => UnbindInputActions();
+    public bool IsAttacking => _isAttacking;
+
+    public override void OnNetworkSpawn()
+    {
+        BindInputActions();
+        BindNetworkEvents();
+    }
 
     private void Update()
     {
+        SimulateClientAttack();
         DrawRay();
-        TryAttack();
     }
 
+    public override void OnNetworkDespawn()
+    {
+        UnbindInputActions();
+        UnbindNetworkEvents();
+    }
+
+    // µð¹ö±ë¿ë
     private void DrawRay()
     {
         Debug.DrawRay(_muzzlePoint.position, _fieldOfView.transform.forward * _fieldOfView.ViewOuterRadius, Color.red);
     }
 
-    private void TryAttack()
+    private void SimulateClientAttack()
     {
-        if (!IsOwner || !_isAttacking || !_canAttack) return;
+        if (IsServer || !IsOwner || !_isAttacking || !_canAttack) return;
+        Debug.Log($"Client : Client {OwnerClientId} Attack");
         Vector3 position = transform.position + new Vector3(0f, _muzzlePoint.transform.position.y, 0f);
         _lastAttackTime = Time.time;
-        AttackRpc(position, _fieldOfView.transform.forward);
     }
 
-    [Rpc(SendTo.Server)]
-    private void AttackRpc(Vector3 attackPosition, Vector3 attackDirection)
+    private void SimulateServerAttack()
     {
-        if (!_canAttackInServer) return;
-
+        int tick = NetworkManager.Singleton.ServerTime.Tick;
+        NetworkPlayerInput playerInput = PlayerHistoryManager.Instance.GetPlayerInput(OwnerClientId, tick);
+        if (!playerInput.IsAttacking || !_canAttack) return;
+        Debug.Log($"Server : Client {OwnerClientId} Attack");
         _lastAttackTime = Time.time;
-        Vector3 serverPosition = transform.position + new Vector3(0f, _muzzlePoint.transform.position.y, 0f);
 
-        Ray ray;
-        if (Vector3.Distance(attackPosition, serverPosition) > _errorThreshold)
-        {
-            Debug.LogWarning("PlayerAttack : Host and Client position mismatch");
-            ray = new Ray(serverPosition, _fieldOfView.transform.forward);
-        }
-        else
-        {
-            ray = new Ray(attackPosition, attackDirection);
-        }
+        NetworkPlayerState playerState = PlayerHistoryManager.Instance.GetPlayerState(OwnerClientId, tick);
+        Vector3 position = playerState.Position + new Vector3(0f, _muzzlePoint.transform.position.y, 0f);
+
+        Attack(position, playerState.Forward);
+    }
+
+    private void Attack(Vector3 attackPosition, Vector3 attackDirection)
+    {
+        Ray ray = new Ray(attackPosition, attackDirection);
 
         RaycastHit hit;
 
@@ -99,5 +107,17 @@ public class PlayerAttack : NetworkBehaviour
         if (!IsOwner) return;
         _attackAction.action.performed -= HandleAttackActionPerformed;
         _attackAction.action.canceled -= HandleAttackActionCanceled;
+    }
+
+    private void BindNetworkEvents()
+    {
+        if (IsServer)
+            NetworkManager.Singleton.NetworkTickSystem.Tick += SimulateServerAttack;
+    }
+
+    private void UnbindNetworkEvents()
+    {
+        if (IsServer)
+            NetworkManager.Singleton.NetworkTickSystem.Tick += SimulateServerAttack;
     }
 }
