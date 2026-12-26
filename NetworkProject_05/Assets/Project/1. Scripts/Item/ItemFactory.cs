@@ -25,4 +25,14 @@ public class ItemFactory
         if (itemStack.IsEmpty()) return null;
         return Create(itemStack.ItemType, itemStack.ItemGrade);
     }
+
+    public static int GetMaxQuantity(ItemType itemType)
+    {
+        return Create(itemType, ItemGrade.Normal).MaxQuantity;
+    }
+
+    public static bool HasGrade(ItemType itemType)
+    {
+        return Create(itemType, ItemGrade.Normal) is IEquipable;
+    }
 }
