@@ -59,7 +59,9 @@ public class SessionListController : MonoBehaviour
 
         try
         {
-            ISession session = await MultiplayerService.Instance.JoinSessionByIdAsync(sessionId);
+            JoinSessionOptions options = new JoinSessionOptions();
+            options.Type = "Lobby";
+            ISession session = await MultiplayerService.Instance.JoinSessionByIdAsync(sessionId, options);
             HideSessionListPanel();
             DestroySlots();
             ClearTexts();
@@ -83,7 +85,9 @@ public class SessionListController : MonoBehaviour
         try
         {
             await SignInAsync();
-            ISession session = await MultiplayerService.Instance.JoinSessionByCodeAsync(sessionCode);
+            JoinSessionOptions options = new JoinSessionOptions();
+            options.Type = "Lobby";
+            ISession session = await MultiplayerService.Instance.JoinSessionByCodeAsync(sessionCode, options);
             HideSessionListPanel();
             DestroySlots();
             ClearTexts();
