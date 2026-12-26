@@ -1,5 +1,5 @@
 
 public interface IWeapon
 {
-    public int AttackValue { get; }       
+    public float AttackValue { get; }       
 }

@@ -1,5 +1,5 @@
 
 public interface IArmor
 {
-    public int Defense { get; }
+    public float Defense { get; }
 }
