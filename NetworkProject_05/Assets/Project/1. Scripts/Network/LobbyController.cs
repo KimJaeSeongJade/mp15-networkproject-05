@@ -1,12 +1,16 @@
 using System;
 using System.Threading.Tasks;
 using TMPro;
+using Unity.Netcode;
 using Unity.Services.Multiplayer;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class LobbyController : MonoBehaviour
 {
+    [SerializeField] private string _gameSceneName;
+
     [SerializeField] private int _minPlayers;
     [SerializeField] private GameObject _lobbyPanel;
 
@@ -52,6 +56,34 @@ public class LobbyController : MonoBehaviour
     {
         _startButton.gameObject.SetActive(isHost);
         _readyButton.gameObject.SetActive(!isHost);
+    }
+
+    private void SetInteractable(bool isInteractable)
+    {
+        _startButton.interactable = isInteractable;
+        _leaveButton.interactable = isInteractable;
+        _readyButton.interactable = isInteractable;
+    }
+
+    private async void OnStartbuttonClicked()
+    {
+        if (!_session.IsHost) return;
+
+        SetInteractable(false);
+
+        try
+        {
+            _session.AsHost().IsLocked = true;
+            await _session.AsHost().SavePropertiesAsync();
+
+            NetworkManager.Singleton.SceneManager.LoadScene(_gameSceneName, LoadSceneMode.Single);
+        }
+        catch (SessionException e)
+        {
+            Debug.Log($"{name} : 방 잠금 실패 - {e.Error} / {e.Message}");
+        }
+
+        SetInteractable(true);
     }
 
     private async void OnReadyButtonClicked()
@@ -174,11 +206,13 @@ public class LobbyController : MonoBehaviour
     {
         _leaveButton.onClick.AddListener(OnLeaveButtonClicked);
         _readyButton.onClick.AddListener(OnReadyButtonClicked);
+        _startButton.onClick.AddListener(OnStartbuttonClicked);
     }
 
     private void UnbindButtonEvents()
     {
         _leaveButton.onClick.RemoveListener(OnLeaveButtonClicked);
         _readyButton.onClick.RemoveListener(OnReadyButtonClicked);
+        _startButton.onClick.RemoveListener(OnStartbuttonClicked);
     }
 }

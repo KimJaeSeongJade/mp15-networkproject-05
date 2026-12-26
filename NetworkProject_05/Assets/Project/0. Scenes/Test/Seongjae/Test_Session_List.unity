@@ -4345,6 +4345,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cae8f3de41930dd419646d1a3042226d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LobbyController
+  _gameSceneName: SampleScene
   _minPlayers: 2
   _lobbyPanel: {fileID: 948368067}
   _leaveButton: {fileID: 1771242503}
