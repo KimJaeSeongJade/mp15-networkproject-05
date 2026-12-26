@@ -70,6 +70,7 @@ public class SessionGenerator : MonoBehaviour
     {
         SessionOptions options = new();
         options.Name = sessionName;
+        options.Type = "Lobby";
         options.MaxPlayers = (int)_maxCountSlider.value;
 
         IHostSession session = await MultiplayerService.Instance.CreateSessionAsync(options.WithRelayNetwork());
