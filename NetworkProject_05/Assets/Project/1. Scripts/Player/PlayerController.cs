@@ -1,8 +1,7 @@
 using System;
+using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
-using UnityEngine.EventSystems;
-using UnityEngine.InputSystem;
 
 public class PlayerController : NetworkBehaviour
 {
@@ -11,6 +10,9 @@ public class PlayerController : NetworkBehaviour
     [SerializeField] private PlayerVisual _visual;
     [SerializeField] private FieldOfView _fieldOfView;
     [SerializeField] private PlayerDetection _detection;
+    private List<ulong> _killList = new();
+
+    public PlayerDetection Detection => _detection;
 
     public override void OnNetworkSpawn()
     {
@@ -25,17 +27,41 @@ public class PlayerController : NetworkBehaviour
 
         if (IsServer)
         {
-            PlayerHistoryManager.Instance.RegisterPlayer(OwnerClientId);
+            PlayerHistoryManager.Instance.RegisterPlayer(OwnerClientId, this);
         }
     }
 
     public override void OnNetworkDespawn()
     {
         UnbindNetworkEvents();
+        CleanUpPlayer();
 
         if (IsServer)
         {
             PlayerHistoryManager.Instance.UnregisterPlayer(OwnerClientId);
+        }
+    }
+
+    [Rpc(SendTo.Everyone)]
+    public void AddKillListRpc(ulong clientId)
+    {
+        _killList.Add(clientId);
+        Debug.Log($"'{OwnerClientId}' killed {_killList.Count} players");
+    }
+
+    private void CleanUpPlayer()
+    {
+        if (IsServer)
+        {
+            PlayerHistoryManager.Instance.CleanUpPlayer(transform);
+        }
+        else
+        {
+            if (NetworkManager.Singleton.LocalClient.PlayerObject != null &&
+            NetworkManager.Singleton.LocalClient.PlayerObject.TryGetComponent(out PlayerController player))
+            {
+                player.Detection.RemoveTarget(transform);
+            }
         }
     }
 

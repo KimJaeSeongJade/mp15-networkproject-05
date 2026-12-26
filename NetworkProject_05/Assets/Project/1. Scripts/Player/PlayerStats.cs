@@ -36,11 +36,23 @@ public class PlayerStats : NetworkBehaviour
         _health.Value = Mathf.Clamp(_health.Value + amount, 0, _initialHealth);
     }
 
-    public void TakeDamage(float damage)
+    public void TakeDamage(ulong attackerId, float damage)
     {
         _health.Value = Mathf.Clamp(_health.Value - CalculateDamage(damage), 0, _initialHealth);
         Debug.Log($"플레이어 {OwnerClientId} 데미지 입음, 체력 : {_health.Value}");
-        if (_health.Value <= 0) OnDead?.Invoke();
+        if (_health.Value <= 0)
+        {
+            PlayerDiedRpc(attackerId, OwnerClientId);
+            PlayerHistoryManager.Instance.GetPlayer(attackerId).AddKillListRpc(OwnerClientId);
+            NetworkObject.Despawn(true);
+        }
+    }
+
+    [Rpc(SendTo.Everyone)]
+    private void PlayerDiedRpc(ulong killerId, ulong victimId)
+    {
+        OnDead?.Invoke();
+        Debug.Log($"'{killerId}' killed '{victimId}'");
     }
 
     private void InitRandom()

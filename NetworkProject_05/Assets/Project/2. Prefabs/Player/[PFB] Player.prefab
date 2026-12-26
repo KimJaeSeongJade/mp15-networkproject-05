@@ -697,9 +697,7 @@ MonoBehaviour:
   _playerLayerMask:
     serializedVersion: 2
     m_Bits: 64
-  _errorThreshold: 0.5
   _attackCooldown: 0.2
-  _attackCooldownThreshold: 0.01
 --- !u!1 &5956766774370587714
 GameObject:
   m_ObjectHideFlags: 0

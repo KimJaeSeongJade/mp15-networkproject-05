@@ -66,6 +66,8 @@ public class FieldOfView : MonoBehaviour
     {
         foreach (Transform target in _visibleTargets)
         {
+            if (target == null) continue;
+
             if (target.TryGetComponent(out PlayerVisual visual))
             {
                 visual.HideShadow();
@@ -76,6 +78,8 @@ public class FieldOfView : MonoBehaviour
 
         foreach (Transform target in _detectedTargets)
         {
+            if (target == null) continue;
+
             Vector3 dirToTarget = (target.position - transform.position).normalized;
             float distanceToTarget = Vector3.Distance(transform.position, target.position);
 

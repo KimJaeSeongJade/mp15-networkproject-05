@@ -1,11 +1,16 @@
 using System.Collections.Generic;
-using Unity.Netcode;
 using UnityEngine;
 
 public class PlayerHistoryManager : SingletonBehaviour<PlayerHistoryManager>
 {
+    private Dictionary<ulong, PlayerController> _playerDictionary = new();
     private Dictionary<ulong, PlayerHistory> _playerHistoryDictionary = new();
-    public Dictionary<ulong, PlayerHistory> PlayerHistoryDictionary => _playerHistoryDictionary;
+
+    public PlayerController GetPlayer(ulong clientId)
+    {
+        if (!_playerDictionary.TryGetValue(clientId, out PlayerController player)) return null;
+        return player;
+    }
 
     public NetworkPlayerInput GetPlayerInput(ulong clientId, int tick)
     {
@@ -31,15 +36,25 @@ public class PlayerHistoryManager : SingletonBehaviour<PlayerHistoryManager>
         playerHistory.SetPlayerState(playerState);
     }
 
-    public void RegisterPlayer(ulong clientId)
+    public void RegisterPlayer(ulong clientId, PlayerController controller)
     {
-        if (_playerHistoryDictionary.ContainsKey(clientId)) return;
+        if (_playerDictionary.ContainsKey(clientId)) return;
+        _playerDictionary.Add(clientId, controller);
         _playerHistoryDictionary.Add(clientId, new PlayerHistory());
     }
 
     public void UnregisterPlayer(ulong clientId)
     {
         if (!_playerHistoryDictionary.ContainsKey(clientId)) return;
+        _playerDictionary.Remove(clientId);
         _playerHistoryDictionary.Remove(clientId);
+    }
+
+    public void CleanUpPlayer(Transform targetTransform)
+    {
+        foreach (PlayerController player in _playerDictionary.Values)
+        {
+            player.Detection.RemoveTarget(targetTransform);
+        }
     }
 }
