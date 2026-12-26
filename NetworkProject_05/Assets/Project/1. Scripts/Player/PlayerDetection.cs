@@ -25,6 +25,14 @@ public class PlayerDetection : MonoBehaviour
         if ((colliderLayerMask & _playerLayerMask) != 0 && _detectedTargets.Contains(other.transform)) _detectedTargets.Remove(other.transform);
     }
 
+    public void RemoveTarget(Transform target)
+    {
+        if (_detectedTargets.Contains(target))
+        {
+            _detectedTargets.Remove(target);
+        }
+    }
+
     private void SetRadius()
     {
         _collider.radius = _radius;

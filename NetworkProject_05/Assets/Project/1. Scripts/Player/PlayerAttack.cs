@@ -44,7 +44,6 @@ public class PlayerAttack : NetworkBehaviour
     private void SimulateClientAttack()
     {
         if (IsServer || !IsOwner || !_isAttacking || !_canAttack) return;
-        Debug.Log($"Client : Client {OwnerClientId} Attack");
         Vector3 position = transform.position + new Vector3(0f, _muzzlePoint.transform.position.y, 0f);
         _lastAttackTime = Time.time;
     }
@@ -54,7 +53,6 @@ public class PlayerAttack : NetworkBehaviour
         int tick = NetworkManager.Singleton.ServerTime.Tick;
         NetworkPlayerInput playerInput = PlayerHistoryManager.Instance.GetPlayerInput(OwnerClientId, tick);
         if (!playerInput.IsAttacking || !_canAttack) return;
-        Debug.Log($"Server : Client {OwnerClientId} Attack");
         _lastAttackTime = Time.time;
 
         NetworkPlayerState playerState = PlayerHistoryManager.Instance.GetPlayerState(OwnerClientId, tick);
@@ -82,7 +80,7 @@ public class PlayerAttack : NetworkBehaviour
 
     private void AttackTargetPlayer()
     {
-        _targetPlayer.GetComponent<PlayerStats>().TakeDamage(_playerStats.Attack.Value);
+        _targetPlayer.GetComponent<PlayerStats>().TakeDamage(OwnerClientId, _playerStats.Attack.Value);
     }
 
     private void HandleAttackActionPerformed(InputAction.CallbackContext context)
