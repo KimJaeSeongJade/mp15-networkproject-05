@@ -12,6 +12,10 @@ public class PlayerMovement : NetworkBehaviour
     private Camera _camera;
     private Vector2 _moveDirection;
     private Vector2 _mousePosition;
+    private Vector3 _mouseWorldPosition;
+
+    public Vector2 MoveDirection => _moveDirection;
+    public Vector3 MouseWorldPosition => _mouseWorldPosition;
 
     private void Awake() => CacheComponents();
     public override void OnNetworkSpawn() => BindInputActions();
@@ -41,11 +45,13 @@ public class PlayerMovement : NetworkBehaviour
             _camera.transform.position.y / Vector3.Dot(mouseForward, Vector3.down)
             ));
 
-        _visual.transform.LookAt(new Vector3(
+        _mouseWorldPosition = new Vector3(
             mouseWorldPosition.x,
             transform.position.y,
             mouseWorldPosition.z
-            ));
+            );
+
+        _visual.transform.LookAt(_mouseWorldPosition);
     }
 
     private void HandleMoveAction(InputAction.CallbackContext context)
@@ -53,7 +59,7 @@ public class PlayerMovement : NetworkBehaviour
         _moveDirection = context.ReadValue<Vector2>();
     }
 
-    private void HandleRotateAction(InputAction.CallbackContext context)
+    private void HandleMousePositionAction(InputAction.CallbackContext context)
     {
         _mousePosition = context.ReadValue<Vector2>();
     }
@@ -64,7 +70,7 @@ public class PlayerMovement : NetworkBehaviour
 
         _moveAction.action.performed += HandleMoveAction;
         _moveAction.action.canceled += HandleMoveAction;
-        _mousePositionAction.action.performed += HandleRotateAction;
+        _mousePositionAction.action.performed += HandleMousePositionAction;
     }
 
     private void UnbindInputActions()
@@ -73,7 +79,7 @@ public class PlayerMovement : NetworkBehaviour
 
         _moveAction.action.performed -= HandleMoveAction;
         _moveAction.action.canceled -= HandleMoveAction;
-        _mousePositionAction.action.performed -= HandleRotateAction;
+        _mousePositionAction.action.performed -= HandleMousePositionAction;
     }
 
     private void CacheComponents()

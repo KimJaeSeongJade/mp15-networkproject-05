@@ -502,7 +502,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 1509830464
+  GlobalObjectIdHash: 2841534771
   InScenePlacedSourceGlobalObjectIdHash: 1509830464
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -593,6 +593,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   ShowTopMostFoldoutHeaderGroup: 1
+  _movement: {fileID: 4988474667673911304}
+  _attack: {fileID: 8552694380875241960}
   _visual: {fileID: 8570056172849207160}
   _fieldOfView: {fileID: 1928876853803730788}
   _detection: {fileID: 7434374900070004222}

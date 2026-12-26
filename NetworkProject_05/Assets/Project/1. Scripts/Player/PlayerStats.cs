@@ -39,7 +39,7 @@ public class PlayerStats : NetworkBehaviour
     public void TakeDamage(float damage)
     {
         _health.Value = Mathf.Clamp(_health.Value - CalculateDamage(damage), 0, _initialHealth);
-        // Debug.Log($"플레이어 데미지 입음, 체력 : {_health.Value}");
+        Debug.Log($"플레이어 {OwnerClientId} 데미지 입음, 체력 : {_health.Value}");
         if (_health.Value <= 0) OnDead?.Invoke();
     }
 
