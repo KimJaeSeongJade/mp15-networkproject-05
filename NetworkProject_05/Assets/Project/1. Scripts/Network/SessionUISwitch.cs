@@ -12,7 +12,6 @@ public class SessionUISwitch : MonoBehaviour
     [SerializeField] private Button _sessionCreatePanelButton;
 
     private void OnEnable() => BindButtonEvents();
-    private void Start() => SwitchSessionPanel(true);
     private void OnDisable() => UnbindButtonEvents();
 
     private void OnSessionListPanelButtonClicked() => SwitchSessionPanel(true);

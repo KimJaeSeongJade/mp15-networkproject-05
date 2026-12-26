@@ -1,4 +1,5 @@
 using System;
+using Unity.Services.Multiplayer;
 using UnityEngine;
 
 public class SessionLobbyBinder : MonoBehaviour
@@ -9,7 +10,16 @@ public class SessionLobbyBinder : MonoBehaviour
     [SerializeField] private SessionUISwitch _sessionUISwitch;
 
     private void OnEnable() => BindGenerationEvents();
+    private void Start() => LinkToLobby();
     private void OnDisable() => UnbindGenerationEvents();
+
+    private void LinkToLobby()
+    {
+        if(MultiplayerService.Instance.Sessions.TryGetValue("Lobby", out ISession session))
+        {
+            _lobbyController.InitLobby(session);
+        }
+    }
 
     private void BindGenerationEvents()
     {
